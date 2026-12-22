@@ -9,782 +9,572 @@
   <meta property="og:description" content="Senior Software Engineer focused on fraud, risk, payments, distributed systems, machine learning, and platform engineering." />
   <meta property="og:url" content="https://guptav96.github.io/" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#081120" /> <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='28' font-weight='700' fill='%2334d399' text-anchor='middle'%3EVG%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b45'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EVG%3C/text%3E%3C/svg%3E" />
   <title>Vivek Gupta | Senior Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #030712;
-      --bg-soft: #0b1120;
-      --panel: rgba(15, 23, 42, 0.76);
-      --panel-strong: rgba(15, 23, 42, 0.94);
-      --line: rgba(148, 163, 184, 0.18);
-      --text: #e5eefb;
-      --muted: #98a6bd;
-      --accent: #34d399;
-      --accent-2: #60a5fa;
-      --accent-3: #c084fc;
-      --shadow: 0 30px 80px rgba(2, 6, 23, 0.45);
-      --radius: 26px;
-      --max: 1180px;
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --text: #14171c;
+      --muted: #5b6470;
+      --faint: #8a93a1;
+      --line: #e6e6e1;
+      --accent: #0e6b45;
+      --accent-soft: rgba(14, 107, 69, 0.08);
+      --max: 880px;
     }
 
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(52, 211, 153, 0.18), transparent 28%),
-        radial-gradient(circle at top right, rgba(96, 165, 250, 0.16), transparent 32%),
-        radial-gradient(circle at 50% 18%, rgba(192, 132, 252, 0.10), transparent 28%),
-        linear-gradient(180deg, #0a1120 0%, #040816 55%, #02040b 100%);
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(2, 6, 23, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .nav-inner,
-    main,
-    .footer-inner {
-      width: min(calc(100% - 32px), var(--max));
+    .wrap {
+      width: min(calc(100% - 40px), var(--max));
       margin: 0 auto;
     }
 
-    .nav-inner {
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    /* ---------- Hero ---------- */
+
+    header.hero {
+      padding: 72px 0 0;
+    }
+
+
+    .hero .avatar {
+      width: 92px; height: 92px; border-radius: 50%;
+      object-fit: cover; display: block; margin-bottom: 22px;
+      border: 2px solid var(--accent);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .hero .title {
+      margin: 14px 0 0;
+      font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .hero .title .at { color: var(--accent); }
+
+    .hero .positioning {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .links-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 16px 0;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin-top: 26px;
+      font-size: 0.98rem;
+      font-weight: 500;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    /* ---------- Metrics ---------- */
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+      padding: 28px 0 30px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand strong {
-      font-size: 1rem;
-      letter-spacing: -0.03em;
+    .metric .value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--accent);
     }
 
-    .brand span,
-    .eyebrow,
-    .muted,
-    .meta,
-    .nav-links a,
-    .section-copy {
+    .metric .label {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
       color: var(--muted);
     }
 
-    .brand span {
-      font-size: 0.9rem;
+    /* ---------- Sections ---------- */
+
+    section {
+      padding: 54px 0 0;
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      justify-content: flex-end;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover,
-    .text-link:hover,
-    .social-links a:hover {
-      color: #fff;
-    }
-
-    main {
-      padding: 40px 0 80px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .panel,
-    .card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .panel {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.7));
-    }
-
-    .hero-copy {
-      position: relative;
-      overflow: hidden;
-      padding: 34px;
-    }
-
-    .hero-copy::after {
-      content: "";
-      position: absolute;
-      right: -30px;
-      bottom: -70px;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.18), transparent 70%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
+    h2 {
+      margin: 0 0 26px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-weight: 700;
-      margin-bottom: 18px;
+      color: var(--faint);
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
-
-    h1 {
+    h3 {
       margin: 0;
-      max-width: 12ch;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      line-height: 0.97;
-      letter-spacing: -0.07em;
-    }
-
-    .hero-copy p {
-      margin: 22px 0 0;
-      color: #ced9ea;
-      font-size: clamp(1.02rem, 1.7vw, 1.22rem);
-      max-width: 64ch;
-    }
-
-    .hero-actions,
-    .metrics,
-    .chip-row,
-    .social-links,
-    .quick-facts,
-    .tag-list,
-    .company-strip,
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-actions { margin-top: 26px; }
-    .social-links { margin-top: 24px; }
-    .company-strip { margin-top: 26px; }
-
-    .button,
-    .chip,
-    .fact,
-    .tag,
-    .company {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.08);
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 18px;
+      font-size: 1.12rem;
       font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      letter-spacing: -0.02em;
     }
 
-    .button:hover {
-      transform: translateY(-1px);
-      background: rgba(148, 163, 184, 0.16);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
+    p { margin: 0 0 16px; }
+    p:last-child { margin-bottom: 0; }
 
-    .button.primary {
-      border: 0;
-      color: #04111a;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    }
+    .muted { color: var(--muted); }
 
-    .social-links a { color: var(--muted); font-size: 0.96rem; }
+    /* Experience */
 
-    .company,
-    .fact,
-    .tag,
-    .chip {
-      padding: 8px 12px;
-      color: #dbe7f7;
-      font-size: 0.9rem;
-    }
+    .job { padding: 26px 0 28px; border-top: 1px solid var(--line); }
+    .job:first-of-type { border-top: 0; padding-top: 0; }
 
-    .hero-side {
-      padding: 26px;
-      display: grid;
-      gap: 18px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.78));
-    }
-
-    .profile-card {
-      display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap: 18px;
-      align-items: center;
-    }
-
-    .profile-card img {
-      width: 112px;
-      height: 112px;
-      object-fit: cover;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .profile-card strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 1.24rem;
-    }
-
-    .meta {
-      font-size: 0.95rem;
-    }
-
-    .chip-row {
-      margin-top: 14px;
-    }
-
-    .sections,
-    .impact-grid,
-    .experience-grid,
-    .spotlight-grid,
-    .skills-grid,
-    .education-grid,
-    .about-grid {
-      display: grid;
-      gap: 18px;
-    }
-
-    .section {
-      margin-top: 58px;
-    }
-
-    .section-header {
+    .job-head {
       display: flex;
       justify-content: space-between;
-      align-items: end;
-      gap: 16px;
-      margin-bottom: 18px;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
 
-    .section-header h2,
-    .card h3 {
-      margin: 0;
-      letter-spacing: -0.04em;
-    }
-
-    .section-header h2 {
-      font-size: 1.76rem;
-    }
-
-    .section-copy {
-      max-width: 64ch;
+    .job .role {
       font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent);
     }
 
-    .about-grid {
-      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-      align-items: start;
+    .job .dates {
+      font-size: 0.9rem;
+      color: var(--faint);
+      white-space: nowrap;
     }
 
-    .lead {
+    .job ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #2c313a;
+    }
+
+    .job li { margin: 7px 0; }
+
+    /* Projects */
+
+    .project { padding: 22px 0; border-top: 1px solid var(--line); }
+    .project:first-of-type { border-top: 0; padding-top: 0; }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .project .tech {
+      margin-top: 3px;
+      font-size: 0.9rem;
+      color: var(--faint);
+    }
+
+    .project p {
+      margin-top: 8px;
+      color: #2c313a;
+    }
+
+    .recognition {
+      margin-top: 10px;
+      padding: 22px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .recognition h3 { margin-bottom: 10px; }
+
+    .recognition ul {
       margin: 0;
-      color: #d5dfef;
-      font-size: 1.05rem;
+      padding-left: 20px;
+      color: #2c313a;
     }
 
-    .quick-facts { margin-top: 18px; }
+    .recognition li { margin: 7px 0; }
+
+    /* Publication & patent */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
 
     .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 24px;
-      background: var(--panel);
     }
 
-    .impact-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .metric-value {
-      font-size: 2rem;
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: -0.06em;
+    .card .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
-    .metric-label,
-    .card p,
-    .card li {
-      color: #cbd6e6;
+    .card .year {
+      font-size: 0.9rem;
+      color: var(--faint);
+      margin-top: 2px;
     }
 
-    .experience-grid,
-    .spotlight-grid,
-    .skills-grid,
-    .education-grid {
+    .card p {
+      margin-top: 10px;
+      color: #2c313a;
+      font-size: 0.98rem;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .timeline-top,
-    .spotlight-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .skill-group h3 { margin-bottom: 8px; }
 
-    .role,
-    .kicker {
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    ul {
-      margin: 14px 0 0;
-      padding-left: 18px;
-    }
-
-    li { margin: 9px 0; }
-
-    .tag-list { margin-top: 18px; }
-
-    .footer {
-      margin-top: 76px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 22px 0 34px;
+    .skill-group p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.97rem;
+      margin: 0;
     }
 
-    @media (max-width: 1080px) {
-      .hero,
-      .about-grid,
-      .impact-grid,
-      .experience-grid,
-      .spotlight-grid,
-      .skills-grid,
-      .education-grid {
-        grid-template-columns: 1fr;
-      }
+    /* Education */
+
+    .edu { padding: 18px 0; border-top: 1px solid var(--line); }
+    .edu:first-of-type { border-top: 0; padding-top: 0; }
+
+    .edu p {
+      margin-top: 4px;
+      color: var(--muted);
     }
+
+    /* Footer */
+
+    footer {
+      margin-top: 72px;
+      border-top: 1px solid var(--line);
+      padding: 30px 0 44px;
+    }
+
+    .footer-interests {
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 20px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Responsive ---------- */
 
     @media (max-width: 720px) {
-      .nav-inner,
-      .section-header,
-      .timeline-top,
-      .spotlight-top,
-      .footer-inner,
-      .profile-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .profile-card {
-        display: flex;
-      }
-
-      .nav-links {
-        justify-content: flex-start;
-      }
-
-      .hero-copy,
-      .hero-side,
-      .card {
-        padding: 22px;
-      }
-
-      h1 { max-width: 11ch; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards, .skills-grid { grid-template-columns: 1fr; }
+      header.hero { padding-top: 52px; }
+      section { padding-top: 44px; }
     }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <strong>Vivek Gupta</strong>
-        <span>Senior Software Engineer</span>
-      </a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a href="/assets/resume/Vivek_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      </div>
-    </div>
-  </nav>
+  <div class="wrap">
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy panel">
-        <div class="eyebrow">Fraud · risk · payments · AI platforms</div>
-        <h1>Engineering systems that turn scale into advantage.</h1>
-        <p>
-          I’m a Senior Software Engineer at Walmart Global Tech, building fraud prevention and risk platform systems for
-          real-time decisioning. My work spans distributed backend services, event-driven pipelines, machine learning
-          integrations, developer platforms, and applied research across Walmart, Adobe, Medtronic, and Purdue.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="/assets/resume/Vivek_Gupta_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
-          <a class="button" href="mailto:gupta96v@gmail.com">Email Me</a>
-          <a class="button" href="https://www.linkedin.com/in/guptav96/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button" href="https://github.com/guptav96" target="_blank" rel="noopener">GitHub</a>
+    <!-- 1. Header / hero -->
+    <header class="hero">
+      <img class="avatar" src="/assets/img/profile.png" alt="Vivek Gupta">
+      <h1>Vivek Gupta</h1>
+      <p class="title">Senior Software Engineer — Fraud Platform <span class="at">@ Walmart Global Tech</span></p>
+      <p class="positioning">Fraud · Risk · Payments · AI Platforms</p>
+      <nav class="links-row" aria-label="Profile links">
+        <a href="https://www.linkedin.com/in/guptav96/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/guptav96" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://leetcode.com/guptav96" target="_blank" rel="noopener">LeetCode</a>
+        <a href="mailto:gupta96v@gmail.com">Email</a>
+        <a href="/assets/resume/Vivek_Gupta_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </nav>
+
+      <!-- 2. Metrics strip — each headline number lives here, and only here -->
+      <div class="metrics">
+        <div class="metric">
+          <div class="value">15K</div>
+          <div class="label">writes/sec supported in fraud-platform workflows</div>
         </div>
-        <div class="social-links">
-          <a href="https://leetcode.com/guptav96" target="_blank" rel="noopener">LeetCode</a>
-          <a href="https://github.com/guptav96" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/guptav96/" target="_blank" rel="noopener">LinkedIn</a>
+        <div class="metric">
+          <div class="value">40%+</div>
+          <div class="label">latency reduction from backend modernization</div>
         </div>
-        <div class="company-strip">
-          <span class="company">Walmart Global Tech</span>
-          <span class="company">Adobe</span>
-          <span class="company">Medtronic</span>
-          <span class="company">Purdue University</span>
+        <div class="metric">
+          <div class="value">300</div>
+          <div class="label">native plugins enabled via platform work at Adobe</div>
+        </div>
+        <div class="metric">
+          <div class="value">50%</div>
+          <div class="label">application launch-time improvement across flagship products</div>
         </div>
       </div>
+    </header>
 
-      <aside class="hero-side panel">
-        <div class="profile-card">
-          <img src="/assets/img/profile.png" alt="Portrait of Vivek Gupta" />
-          <div>
-            <strong>Vivek Gupta</strong>
-            <div class="meta">Backend, ML, and platform engineer</div>
-            <div class="chip-row">
-              <span class="chip">Distributed systems</span>
-              <span class="chip">Fraud platform</span>
-              <span class="chip">Applied AI</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="meta">Selected outcomes</div>
-          <div class="quick-facts">
-            <span class="fact">15K writes/sec at scale</span>
-            <span class="fact">40%+ latency reduction</span>
-            <span class="fact">300 native plugins enabled</span>
-            <span class="fact">50% faster launches</span>
-          </div>
-        </div>
-        <div>
-          <div class="meta">Current focus areas</div>
-          <div class="tag-list">
-            <span class="tag">Kafka workflows</span>
-            <span class="tag">Low-latency services</span>
-            <span class="tag">Cloud migration</span>
-            <span class="tag">Model and rule deployment</span>
-            <span class="tag">Developer tooling</span>
-            <span class="tag">Observability</span>
-          </div>
-        </div>
-      </aside>
+    <!-- 3. About -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I’m a Senior Software Engineer at Walmart Global Tech, building fraud prevention and risk platform systems for
+        real-time decisioning. My work spans distributed backend services, event-driven pipelines, machine learning
+        integrations, developer platforms, and applied research — and I like working on systems where reliability,
+        correctness, scale, and speed all matter at once.
+      </p>
+      <p>
+        Before Walmart, I built robot-assisted navigation software at Medtronic, worked on Adobe’s extensibility
+        platform, and completed my M.S. in Computer Science at Purdue with a specialization in machine learning. I’m
+        best at designing backend platforms, building event-driven architectures, and integrating ML into production
+        systems. Current focus areas include Kafka workflows, low-latency services, cloud migration, model and rule
+        deployment, developer tooling, and observability.
+      </p>
     </section>
 
-    <section id="about" class="section">
-      <div class="section-header">
-        <div>
-          <h2>About</h2>
-          <p class="section-copy">
-            I like working on systems where reliability, correctness, scale, and speed all matter at once.
-          </p>
+    <!-- 4. Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Walmart Global Tech</h3>
+          <span class="dates">Jan 2024 – Present</span>
         </div>
-      </div>
-      <div class="about-grid">
-        <div class="card">
-          <p class="lead">
-            Before Walmart, I built robot-assisted navigation software at Medtronic, worked on Adobe’s extensibility
-            platform for hundreds of native plugins, and completed my M.S. in Computer Science at Purdue with a
-            specialization in machine learning. I’ve also published robotics research and co-invented a U.S. patent in NLP.
-          </p>
-          <div class="quick-facts">
-            <span class="fact">M.S. Computer Science, Purdue</span>
-            <span class="fact">B.Tech, IIT Roorkee</span>
-            <span class="fact">IEEE RAL publication</span>
-            <span class="fact">U.S. Patent 10,650,094</span>
-          </div>
+        <div class="role">Senior Software Engineer · Fraud Platform</div>
+        <ul>
+          <li>Modernized event and advisory distributed systems with Cassandra migration, Kafka-driven workflows, and GCP database migration support.</li>
+          <li>Built and scaled backend fraud workflows for real-time decisioning in production.</li>
+          <li>Deployed fraud models and dynamic rules to production Java services using JavaScript and Python rule-execution engines.</li>
+          <li>Led GraalVM-based scripting modernization and drove returns-fraud and contact-risk initiatives from design to rollout.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Medtronic</h3>
+          <span class="dates">Oct 2023 – Jan 2024</span>
         </div>
-        <div class="card">
-          <h3>What I’m best at</h3>
-          <p>
-            Designing backend platforms, building event-driven architectures, integrating ML into production systems,
-            and shipping durable engineering improvements that show up in performance, scale, and product impact.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Backend architecture</span>
-            <span class="tag">Fraud &amp; risk systems</span>
-            <span class="tag">Cloud-native services</span>
-            <span class="tag">ML infrastructure</span>
-            <span class="tag">Platform engineering</span>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="role">Senior Software Engineer</div>
+        <ul>
+          <li>Designed and debugged C++ components for robot-assisted navigation systems used in spinal surgery procedures.</li>
+          <li>Designed and debugged C++ components for robot-assisted navigation systems used in cranial surgery procedures.</li>
+          <li>Contributed to implementation and reliability testing in a safety-critical medical-device environment.</li>
+        </ul>
+      </article>
 
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2>Selected impact</h2>
-          <p class="section-copy">A few numbers that summarize the breadth of the work.</p>
-        </div>
-      </div>
-      <div class="impact-grid">
-        <article class="card">
-          <div class="metric-value">15K</div>
-          <div class="metric-label">writes/sec supported in fraud-platform workflows</div>
-        </article>
-        <article class="card">
-          <div class="metric-value">40%+</div>
-          <div class="metric-label">latency reduction from backend modernization</div>
-        </article>
-        <article class="card">
-          <div class="metric-value">300</div>
-          <div class="metric-label">native plugins enabled via platform work at Adobe</div>
-        </article>
-        <article class="card">
-          <div class="metric-value">50%</div>
-          <div class="metric-label">application launch-time improvement across flagship products</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience" class="section">
-      <div class="section-header">
-        <div>
-          <h2>Experience</h2>
-          <p class="section-copy">A mix of production engineering, research, and platform building.</p>
-        </div>
-      </div>
-      <div class="experience-grid">
-        <article class="card">
-          <div class="timeline-top">
-            <div>
-              <div class="role">Senior Software Engineer · Fraud Platform</div>
-              <h3>Walmart Global Tech</h3>
-            </div>
-            <div class="meta">Jan 2024 – Present</div>
-          </div>
-          <ul>
-            <li>Modernized event and advisory distributed systems with Cassandra migration, Kafka-driven workflows, and GCP database migration support.</li>
-            <li>Scaled backend fraud workflows to 15K writes/sec while reducing latency by more than 40%.</li>
-            <li>Deployed fraud models and dynamic rules to production Java services using JavaScript and Python rule-execution engines.</li>
-            <li>Led GraalVM-based scripting modernization and drove returns-fraud and contact-risk initiatives from design to rollout.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="timeline-top">
-            <div>
-              <div class="role">Senior Software Engineer</div>
-              <h3>Medtronic</h3>
-            </div>
-            <div class="meta">Oct 2023 – Jan 2024</div>
-          </div>
-          <ul>
-            <li>Designed and debugged C++ components for robot-assisted navigation systems used in spinal and cranial surgery procedures.</li>
-            <li>Contributed to implementation and reliability testing in a safety-critical medical-device environment.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="timeline-top">
-            <div>
-              <div class="role">Full-stack Engineer / Research Assistant</div>
-              <h3>Purdue University</h3>
-            </div>
-            <div class="meta">Aug 2021 – Aug 2023</div>
-          </div>
-          <ul>
-            <li>Designed a containerized digital-forensics platform to mine disk images with tens of terabytes of data.</li>
-            <li>Implemented a Kafka-based analytics pipeline that reduced resource usage by 85% and made throughput configurable.</li>
-            <li>Built a Neo4j knowledge graph that decreased investigation time by about 30%.</li>
-            <li>Architected an RL policy with invertible neural networks, improving returns by 138% versus DDPG on benchmark tasks.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="timeline-top">
-            <div>
-              <div class="role">Software Engineer II</div>
-              <h3>Adobe</h3>
-            </div>
-            <div class="meta">Jul 2018 – Aug 2021</div>
-          </div>
-          <ul>
-            <li>Built core C++, Objective-C, Python, .NET, and JavaScript framework components that enabled 300 native plugins.</li>
-            <li>Revamped 10+ core plugins and platform APIs, improving application launch time by 50% for 15M users.</li>
-            <li>Led development of 20+ reusable React Native components, improving feature-delivery velocity by 3x.</li>
-            <li>Received recognition for prototyping and resolving critical deployment bugs affecting Creative Suite delivery.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-header">
-        <div>
-          <h2>Projects, research &amp; recognition</h2>
-          <p class="section-copy">Highlights pulled from research, patent work, applied ML, and mentoring.</p>
-        </div>
-      </div>
-      <div class="spotlight-grid">
-        <article class="card"> <div class="spotlight-top"> <div> <div class="kicker">In progress</div> <h3>Mini Online Feature Store</h3> <div class="meta">Kafka · Redis · DuckDB · FastAPI</div> </div> </div> <p>A from-scratch real-time feature store for ML systems: streaming feature computation, point-in-time-correct training data, and low-latency online serving. Built in public, one checkpoint at a time.</p> </article> <article class="card"> <div class="spotlight-top"> <div> <div class="kicker">Research</div> <h3>Efficient Exploration through Bayesian Deep-Q Networks</h3> </div> </div> <p>Reinforcement learning research implementation in PyTorch, with stronger returns than Double DQN on Atari benchmarks.</p> </article> <article class="card"> <div class="spotlight-top"> <div> <div class="kicker">Publication</div>
-              <h3>MANER</h3>
-            </div>
-            <div class="meta">2023</div>
-          </div>
-          <p>Co-authored research on multi-agent neural rearrangement planning of objects in cluttered environments, published in IEEE Robotics and Automation Letters.</p>
-        </article>
-
-        <article class="card">
-          <div class="spotlight-top">
-            <div>
-              <div class="kicker">Patent</div>
-              <h3>U.S. Patent 10,650,094</h3>
-            </div>
-            <div class="meta">2020</div>
-          </div>
-          <p>Co-inventor on “Predicting Style Breaches Within Textual Content,” based on deep learning and NLP research at Adobe.</p>
-        </article>
-
-        <article class="card">
-          <div class="spotlight-top">
-            <div>
-              <div class="kicker">Selected ML projects</div>
-              <h3>Applied experimentation</h3>
-            </div>
-          </div>
-          <ul>
-            <li>Multi-robot rearrangement planning with vision transformers and improved success rate.</li>
-            <li>Political bias detection using contextual embeddings with 79.4% prediction accuracy.</li>
-            <li>Bayesian Deep-Q Networks in PyTorch with stronger returns than Double DQN on Atari tasks.</li>
-            <li>Group recommendation on Google AI Cloud using relational graph convolution.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="spotlight-top">
-            <div>
-              <div class="kicker">Leadership</div>
-              <h3>Mentoring &amp; awards</h3>
-            </div>
-          </div>
-          <ul>
-            <li>Led CSR education initiatives and mentored student and early-career engineering groups.</li>
-            <li>Received Adobe Spot Awards for technical contributions to Creative Suite deployments.</li>
-            <li>Won Best Project Award in Adobe’s Java and Web Technologies Boot Camp.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <div class="section-header">
-        <div>
-          <h2>Skills</h2>
-          <p class="section-copy">Production engineering, cloud, data, ML, and frontend delivery.</p>
-        </div>
-      </div>
-      <div class="skills-grid">
-        <article class="card">
-          <h3>Backend &amp; distributed systems</h3>
-          <p>Java, Python, C, C++, C#, Scala, Spring Boot, Node.js, Flask, REST APIs, GraphQL, Kafka, Apache Spark, microservices, event-driven architecture, GraalVM.</p>
-        </article>
-        <article class="card">
-          <h3>Data, databases &amp; cloud</h3>
-          <p>GCP Compute Engine, AWS EC2, AWS Lambda, AWS EKS, AWS S3, Cassandra, PostgreSQL, MySQL, MongoDB, Neo4j, Redis, Elasticsearch, Docker, Kubernetes, Jenkins, Grafana, Prometheus.</p>
-        </article>
-        <article class="card">
-          <h3>Machine learning &amp; research</h3>
-          <p>PyTorch, TensorFlow, NumPy, Pandas, scikit-learn, OpenCV, ROS2, NLTK, reinforcement learning, fraud models, rule engines, robotics and planning research.</p>
-        </article>
-        <article class="card">
-          <h3>Frontend &amp; product engineering</h3>
-          <p>React, React Native, Angular, JavaScript, HTML, CSS, webpack, design systems, developer tooling, and cross-functional product delivery.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2>Education</h2>
-        </div>
-      </div>
-      <div class="education-grid">
-        <article class="card">
+      <article class="job">
+        <div class="job-head">
           <h3>Purdue University</h3>
-          <p>M.S. in Computer Science, specialization in Machine Learning, with robotics thesis work and teaching assistant experience in statistical machine learning.</p>
-        </article>
-        <article class="card">
-          <h3>Indian Institute of Technology Roorkee</h3>
-          <p>B.Tech in Electronics and Communication Engineering with a minor in Computer Science.</p>
-        </article>
-      </div>
-    </section>
+          <span class="dates">Aug 2021 – Aug 2023</span>
+        </div>
+        <div class="role">Full-stack Engineer / Research Assistant</div>
+        <ul>
+          <li>Designed a containerized digital-forensics platform to mine disk images with tens of terabytes of data.</li>
+          <li>Implemented a Kafka-based analytics pipeline that reduced resource usage by 85% and made throughput configurable.</li>
+          <li>Built a Neo4j knowledge graph that decreased investigation time by about 30%.</li>
+          <li>Architected an RL policy with invertible neural networks, improving returns by 138% versus DDPG on benchmark tasks.</li>
+        </ul>
+      </article>
 
-    <section id="contact" class="section">
-      <article class="card">
-        <div class="section-header">
-          <div>
-            <h2>Let’s connect</h2>
-            <p class="section-copy">I’m interested in high-impact engineering problems across backend infrastructure, fraud/risk, AI systems, and platform architecture.</p>
-          </div>
+      <article class="job">
+        <div class="job-head">
+          <h3>Adobe</h3>
+          <span class="dates">Jul 2018 – Aug 2021</span>
         </div>
-        <div class="contact-actions">
-          <a class="button" href="mailto:gupta96v@gmail.com">gupta96v@gmail.com</a>
-          <a class="button" href="https://www.linkedin.com/in/guptav96/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button" href="https://github.com/guptav96" target="_blank" rel="noopener">GitHub</a>
-          <a class="button" href="https://leetcode.com/guptav96" target="_blank" rel="noopener">LeetCode</a>
-        </div>
+        <div class="role">Software Engineer II</div>
+        <ul>
+          <li>Built core C++, Objective-C, Python, .NET, and JavaScript framework components for Adobe’s extensibility platform.</li>
+          <li>Revamped 10+ core plugins and platform APIs for flagship products used by 15M users.</li>
+          <li>Led development of 20+ reusable React Native components, improving feature-delivery velocity by 3x.</li>
+        </ul>
       </article>
     </section>
-  </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>Connect: <a href="https://www.linkedin.com/in/guptav96">LinkedIn</a> · <a href="https://github.com/guptav96">GitHub</a> · <a href="mailto:gupta96v@gmail.com">gupta96v@gmail.com</a></span> <span>© 2026 Vivek Gupta</span>
-      <span>Built for clarity, reliability, and signal.</span>
-    </div>
-  </footer>
+    <!-- 5. Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Mini Online Feature Store</h3>
+          <span class="badge">In progress</span>
+        </div>
+        <div class="tech">Kafka · Redis · DuckDB · FastAPI</div>
+        <p>A from-scratch real-time feature store for ML systems: streaming feature computation, point-in-time-correct training data, and low-latency online serving. Built in public, one checkpoint at a time.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Efficient Exploration through Bayesian Deep-Q Networks</h3>
+          <span class="badge">Research</span>
+        </div>
+        <p>Reinforcement learning research implementation in PyTorch, with stronger returns than Double DQN on Atari benchmarks.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Multi-Robot Rearrangement Planning</h3>
+          <span class="badge">Applied ML</span>
+        </div>
+        <p>Multi-robot rearrangement planning with vision transformers and improved success rate.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Political Bias Detection</h3>
+          <span class="badge">Applied ML</span>
+        </div>
+        <p>Political bias detection using contextual embeddings with 79.4% prediction accuracy.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Group Recommendation</h3>
+          <span class="badge">Applied ML</span>
+        </div>
+        <p>Group recommendation on Google AI Cloud using relational graph convolution.</p>
+      </article>
+
+      <div class="recognition">
+        <h3>Leadership &amp; recognition</h3>
+        <ul>
+          <li>Led CSR education initiatives and mentored student and early-career engineering groups.</li>
+          <li>Received Adobe Spot Awards for technical contributions to Creative Suite deployments.</li>
+          <li>Won Best Project Award in Adobe’s Java and Web Technologies Boot Camp.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Publication & patent -->
+    <section id="publications">
+      <h2>Publication &amp; Patent</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="kicker">Publication</div>
+          <h3>MANER</h3>
+          <div class="year">2023</div>
+          <p>Co-authored research on multi-agent neural rearrangement planning of objects in cluttered environments, published in IEEE Robotics and Automation Letters.</p>
+        </article>
+        <article class="card">
+          <div class="kicker">Patent</div>
+          <h3>U.S. Patent 10,650,094</h3>
+          <div class="year">2020</div>
+          <p>Co-inventor on “Predicting Style Breaches Within Textual Content,” based on deep learning and NLP research at Adobe.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Backend &amp; distributed systems</h3>
+          <p>Java, Python, C, C++, C#, Scala, Spring Boot, Node.js, Flask, REST APIs, GraphQL, Kafka, Apache Spark, microservices, event-driven architecture, GraalVM.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Data, databases &amp; cloud</h3>
+          <p>GCP Compute Engine, AWS EC2, AWS Lambda, AWS EKS, AWS S3, Cassandra, PostgreSQL, MySQL, MongoDB, Neo4j, Redis, Elasticsearch, Docker, Kubernetes, Jenkins, Grafana, Prometheus.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Machine learning &amp; research</h3>
+          <p>PyTorch, TensorFlow, NumPy, Pandas, scikit-learn, OpenCV, ROS2, NLTK, reinforcement learning, fraud models, rule engines, robotics and planning research.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Frontend &amp; product engineering</h3>
+          <p>React, React Native, Angular, JavaScript, HTML, CSS, webpack, design systems, developer tooling, and cross-functional product delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu">
+        <h3>Purdue University</h3>
+        <p>M.S. in Computer Science, specialization in Machine Learning, with robotics thesis work and teaching assistant experience in statistical machine learning.</p>
+      </div>
+      <div class="edu">
+        <h3>Indian Institute of Technology Roorkee</h3>
+        <p>B.Tech in Electronics and Communication Engineering with a minor in Computer Science.</p>
+      </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer>
+      <p class="footer-interests">I’m interested in high-impact engineering problems across backend infrastructure, fraud/risk, AI systems, and platform architecture.</p>
+      <div class="footer-row">
+        <span>Connect:
+          <a href="https://www.linkedin.com/in/guptav96/" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://github.com/guptav96" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="mailto:gupta96v@gmail.com">gupta96v@gmail.com</a>
+        </span>
+        <span>© 2026 Vivek Gupta</span>
+      </div>
+    </footer>
+
+  </div>
 </body>
 </html>
